@@ -1,0 +1,28 @@
+{
+  "name": "quickbite-api",
+  "version": "1.0.0",
+  "description": "QuickBite - a deliberately vulnerable food-delivery API used for GHAS + GitHub Copilot workshops. DO NOT DEPLOY.",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "jest --runInBand --forceExit"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "axios": "0.21.0",
+    "ejs": "3.1.6",
+    "express": "4.17.1",
+    "jsonwebtoken": "8.5.1",
+    "lodash": "4.17.15",
+    "minimist": "1.2.5",
+    "node-serialize": "0.0.4",
+    "sqlite3": "5.1.6"
+  },
+  "devDependencies": {
+    "jest": "29.7.0",
+    "supertest": "6.3.4"
+  }
+}
