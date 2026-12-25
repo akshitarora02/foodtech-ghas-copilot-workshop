@@ -33,7 +33,8 @@ npm start        # http://localhost:3000/health
 |---|---|
 | `src/routes/restaurants.js` | SQL injection, reflected XSS |
 | `src/routes/orders.js` | Path traversal, OS command injection |
-| `src/routes/users.js` | Hard-coded JWT secret, MD5 passwords, `jwt.decode` without verify, prototype pollution |
+| `src/routes/users.js` | Hard-coded JWT secret, MD5 passwords, `jwt.decode` without verify (only MD5 is caught by CodeQL; use `/security-review` for the rest) |
+| `src/utils/merge.js` | Prototype pollution |
 | `src/routes/media.js` | SSRF |
 | `src/utils/delivery.js` | Legacy `calcPrice` for refactoring demos |
 | `package.json` | Vulnerable `node-serialize`, `lodash`, `axios`, `jsonwebtoken`, `ejs`, `minimist`, `sqlite3` |

@@ -33,8 +33,11 @@ Expected alerts on `main`:
 | `routes/restaurants.js` | SQL injection, reflected XSS |
 | `routes/orders.js` | Path traversal, command injection |
 | `routes/media.js` | Server-side request forgery |
-| `routes/users.js` | Hard-coded credentials, insecure hashing for passwords, prototype pollution (via `utils/merge.js`) |
-| `server.js` | Missing rate limiting (security-extended) |
+| `routes/users.js` | Insufficient password hash (MD5) |
+| `utils/merge.js` | Prototype pollution, remote property injection |
+| all routes | Missing rate limiting ×6 (security-extended) |
+
+💡 **Teaching moment:** the hard-coded `JWT_SECRET` and `jwt.decode()` without verify in `users.js` are **not** flagged by CodeQL. Run `/security-review` on `users.js` in Copilot Chat to catch them. 🗣 "SAST plus AI review gives better coverage than either alone."
 
 Walkthrough:
 1. Filter alerts by severity → open **SQL injection** → *Show paths* (source `req.query.city` → sink `db.all`).
@@ -46,8 +49,8 @@ Walkthrough:
 ## Demo 3 — Supply chain (15 min)
 1. *Insights → Dependency graph* → SBOM export (**Export SBOM** button).
 2. *Security → Dependabot* → `node-serialize` (critical, RCE) → note "no patched version" → the fix is to remove the package.
-3. `lodash` alert → **Create Dependabot security update** → PR appears.
-4. `dependabot.yml`: version updates plus grouping to cut PR noise. Mention **Dependabot auto-triage rules** and **auto-merge** for patch updates once tests pass.
+3. `lodash` alert → open the linked **Dependabot security update PR** (they're already open in *Pull requests*): show the release notes, compatibility score, and CI run on the bump.
+4. 🗣 Point at the ~15 open Dependabot PRs: *"This is the noise problem."* Then show `dependabot.yml`: version updates plus **grouping** to cut PR noise. Mention **Dependabot auto-triage rules** and **auto-merge** for patch updates once tests pass.
 
 ## Demo 4 — PR as the security gate (10 min)
 Demo PR `demo/coupons` adds `src/routes/coupons.js` (new SQLi) and `moment@2.29.1` (high CVE).
